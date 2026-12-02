@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>내 과목 학습앱 프롬프트</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
+<style>
+:root {
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  --bg: #eef3fb;
+  --paper: #ffffff;
+  --ink: #1d2740;
+  --muted: #5d6a86;
+  --line: #d3dcec;
+  --accent: #ff6b2c;
+  --accent-ink: #ffffff;
+  --promptbg: #f6f8fd;
+  --canvas: #12a07a;
+  --ok: #12a07a;
+  --display: "Jua", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --body: "Gowun Dodum", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121828; --paper: #1b2337; --ink: #eef2fb; --muted: #a3afc9; --line: #2e3a55;
+    --accent: #ff8a52; --accent-ink: #1a0e05; --promptbg: #141b2c;
+    --canvas: #3fd1a6; --ok: #3fd1a6; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121828; --paper: #1b2337; --ink: #eef2fb; --muted: #a3afc9; --line: #2e3a55;
+  --accent: #ff8a52; --accent-ink: #1a0e05; --promptbg: #141b2c;
+  --canvas: #3fd1a6; --ok: #3fd1a6; color-scheme: dark;
+}
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.6; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 28px max(16px, env(safe-area-inset-right, 0px)) 64px max(16px, env(safe-area-inset-left, 0px)); }
+
+header h1 { font-family: var(--display); font-weight: 400; font-size: clamp(30px, 6vw, 44px); line-height: 1.2; margin: 0 0 8px; text-wrap: balance; }
+header h1 em { font-style: normal; color: var(--accent); }
+header p { margin: 0; color: var(--muted); }
+.how { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.how span { background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; font-size: 15px; }
+.how b { font-family: var(--display); font-weight: 400; color: var(--accent); margin-right: 4px; }
+
+section { margin-top: 32px; display: grid; gap: 16px; }
+.parthead { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.parthead .no { font-family: var(--display); font-size: 15px; letter-spacing: .06em; color: var(--accent); }
+.parthead h2 { font-family: var(--display); font-weight: 400; font-size: 28px; margin: 0; }
+.tool { font-size: 14px; font-weight: 700; padding: 3px 10px; border-radius: 8px; border: 1.5px solid currentColor; color: var(--canvas); }
+
+.card { background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 18px; display: grid; gap: 12px; min-width: 0; }
+.card h3 { font-family: var(--display); font-weight: 400; font-size: 20px; margin: 0; display: flex; gap: 10px; align-items: center; }
+.step { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--ink); color: var(--paper); display: grid; place-items: center; font-size: 16px; }
+.before { margin: 0; color: var(--muted); font-size: 15px; }
+.prompt { background: var(--promptbg); border: 2px dashed var(--line); border-radius: 12px; padding: 14px 16px; font-size: 18px; white-space: pre-wrap; word-break: keep-all; overflow-wrap: anywhere; margin: 0; font-family: var(--body); }
+.row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+button.copy { font-family: var(--display); font-size: 19px; border: 0; border-radius: 12px; padding: 10px 22px; background: var(--accent); color: var(--accent-ink); cursor: pointer; transition: transform .1s; }
+button.copy:hover { transform: translateY(-1px); }
+button.copy:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+button.copy.done { background: var(--ok); }
+.note { font-size: 14px; color: var(--muted); }
+
+.subjects { display: flex; flex-wrap: wrap; gap: 8px; }
+.subjects button { font-family: var(--display); font-size: 17px; padding: 6px 16px; border-radius: 999px; border: 2px solid var(--line); background: var(--paper); color: var(--ink); cursor: pointer; }
+.subjects button[aria-pressed="true"] { border-color: var(--canvas); background: var(--canvas); color: var(--paper); }
+.subjects button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.mini { display: grid; gap: 10px; }
+.mini .item { display: flex; gap: 10px; align-items: center; justify-content: space-between; background: var(--promptbg); border-radius: 12px; padding: 10px 12px 10px 16px; }
+.mini .item span { font-size: 17px; min-width: 0; }
+.mini button.copy { font-size: 16px; padding: 7px 14px; flex: none; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>내 과목 <em>학습앱</em> 만들기</h1>
+  <p>과목을 고르고 프롬프트를 복사해서 붙여넣으면 나만의 학습 게임이 만들어져요.</p>
+  <div class="how">
+    <span><b>1</b>복사하기 누르기</span>
+    <span><b>2</b>입력창 클릭 후 Ctrl+V</span>
+    <span><b>3</b>↑ 버튼으로 보내기</span>
+  </div>
+</header>
+
+<section id="p4">
+  <div class="parthead"><h2>내 과목 학습앱</h2><span class="tool">Gemini Canvas</span></div>
+
+  <div class="card">
+    <h3><span class="step">1</span>학습앱 만들기</h3>
+    <p class="before"><b>+ 버튼 → 도구 더보기 → Canvas</b>를 켠 다음 붙여넣어요. 과목을 골라 보세요.</p>
+    <div class="subjects" role="group" aria-label="과목 고르기">
+      <button type="button" data-subject="math" aria-pressed="true">수학</button>
+      <button type="button" data-subject="eng" aria-pressed="false">영어</button>
+      <button type="button" data-subject="sci" aria-pressed="false">과학</button>
+      <button type="button" data-subject="kor" aria-pressed="false">국어</button>
+      <button type="button" data-subject="soc" aria-pressed="false">사회</button>
+      <button type="button" data-subject="ai" aria-pressed="false">AI</button>
+    </div>
+    <pre class="prompt" id="appPrompt"></pre>
+    <div class="row"><button class="copy" type="button">복사하기</button><span class="note">만들어지는 동안 새로고침은 금지!</span></div>
+  </div>
+
+  <div class="card">
+    <h3><span class="step">2</span>말로 고치기</h3>
+    <p class="before">하나씩 보내야 정확하게 고쳐 줘요. 하나 보내고, 확인하고, 다음 것!</p>
+    <div class="mini">
+      <div class="item"><span>공격할 때 흔들리는 효과와 효과음을 넣어 줘</span><button class="copy" type="button">복사</button></div>
+      <div class="item"><span>제한시간 10초 타이머를 추가해 줘</span><button class="copy" type="button">복사</button></div>
+      <div class="item"><span>쉬움, 보통, 어려움 난이도 선택 버튼을 만들어 줘</span><button class="copy" type="button">복사</button></div>
+    </div>
+  </div>
+</section>
+</div>
+
+<script>
+const subjects = {
+  math: { name: "수학 연산", q: "화면 가운데에 덧셈, 뺄셈, 곱셈, 나눗셈 문제가 나오고 답을 입력해" },
+  eng:  { name: "영어 단어", q: "화면 가운데에 우리말 뜻이 나오고 영어 단어를 입력해" },
+  sci:  { name: "과학 개념", q: "화면 가운데에 과학 퀴즈가 나오고 보기 4개 중에서 답을 골라" },
+  kor:  { name: "맞춤법", q: "화면 가운데에 맞춤법 문제가 나오고 바르게 쓴 말을 보기 4개 중에서 골라" },
+  soc:  { name: "사회", q: "화면 가운데에 우리나라 역사와 지리 퀴즈가 나오고 보기 4개 중에서 답을 골라" },
+  ai:   { name: "인공지능(AI) 개념", q: "화면 가운데에 인공지능(AI)에 관한 퀴즈가 나오고 보기 4개 중에서 답을 골라" }
+};
+const appPrompt = document.getElementById("appPrompt");
+function setSubject(key) {
+  const s = subjects[key];
+  appPrompt.textContent =
+`초등5학년이 ${s.name}을(를) 연습하는 몬스터 배틀 게임을 웹페이지로 만들어 줘.
+- 화면 왼쪽에 내 캐릭터, 오른쪽에 몬스터가 있고 각각 체력 바가 있어
+- ${s.q}
+- 정답이면 내 캐릭터가 몬스터를 공격하고, 틀리면 몬스터가 나를 공격해
+- 몬스터를 쓰러뜨리면 다음 몬스터가 나오고 점점 강해져
+- 판타지 게임 분위기의 화려한 디자인`;
+  document.querySelectorAll(".subjects button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.subject === key)));
+}
+document.querySelectorAll(".subjects button").forEach(b => b.addEventListener("click", () => setSubject(b.dataset.subject)));
+setSubject("math");
+
+function selectText(el) {
+  try { const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); } catch (e) {}
+}
+document.querySelectorAll("button.copy").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const holder = btn.closest(".item") || btn.closest(".card");
+    const src = btn.closest(".item") ? holder.querySelector("span") : holder.querySelector(".prompt");
+    const text = src.textContent;
+    const label = btn.textContent;
+    const done = () => { btn.classList.add("done"); btn.textContent = "복사됐어요!"; setTimeout(() => { btn.classList.remove("done"); btn.textContent = label; }, 1600); };
+    const fail = () => { selectText(src); btn.textContent = "Ctrl+C 누르기"; setTimeout(() => { btn.textContent = label; }, 2200); };
+    try { navigator.clipboard.writeText(text).then(done, fail); } catch (e) { fail(); }
+  });
+});
+</script>
+</body>
+</html>
